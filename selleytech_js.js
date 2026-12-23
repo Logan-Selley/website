@@ -1,5 +1,5 @@
-// SelleyTech interactions. MOTION 1: motion marks state changes (scroll
-// position, section entry, progress); nothing loops and nothing floats.
+// SelleyTech interactions. Motion marks state changes (scroll
+// position, progress); nothing loops and nothing floats.
 
 // Smooth scrolling for in-page navigation
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -7,6 +7,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         const id = this.getAttribute('href');
         if (id === '#') return;
         e.preventDefault();
+        openEarlier(id);
         const target = document.querySelector(id);
         if (target) {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -14,20 +15,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Cards enter once when they first appear; after that they are static
-const reveal = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            reveal.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.skill-card, .project-card').forEach(el => {
-    el.classList.add('will-reveal');
-    reveal.observe(el);
-});
+// Earlier work is collapsed by default; open it when a link points at it,
+// including arrivals from the report pages
+const earlier = document.querySelector('.earlier-work');
+const openEarlier = hash => {
+    if (earlier && hash === '#projects') earlier.open = true;
+};
+openEarlier(window.location.hash);
+window.addEventListener('hashchange', () => openEarlier(window.location.hash));
 
 // Scroll progress: the amber transect line
 window.addEventListener('scroll', () => {

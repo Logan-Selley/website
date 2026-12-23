@@ -1,30 +1,10 @@
 /* ============================================================================
-   SelleyTech -- topographic survey identity
+   SelleyTech: topographic survey identity
    ----------------------------------------------------------------------------
-   Design read: personal portfolio for a geospatial data engineer, in an
-   ink-dark surveyor's-map language. Dials: ENERGY 2 / RHYTHM 2 / MOTION 1.
-
-   One-line reasons for the major decisions (antislop R-31):
-
-   - Palette: ink darks + warm paper text, so the accent can be terrain
-     amber, the color of contour intervals and trail markers. Blue/purple
-     gradient dropped: it was the unowned AI default (R-01).
-   - Graticule green stays ONLY as nav-active + success-family tone; amber
-     is the single accent and appears only on: active nav, station markers,
-     the primary CTA, stat numbers, and focus rings (one deliberate accent).
-   - No gradient text, no glow shadows, no floating loops: MOTION 1 means
-     motion marks state changes (hover, reveal-on-entry, progress), never
-     decorates. Endless particle/pulse/parallax/tilt loops removed.
-   - Radius scale is 2/3/6/8 px (cards 6, buttons 3, tags 2, page-level
-     frames 8): consistent system, nothing pill-shaped (R-11).
-   - Identity motif: contour-line topography as the fixed background, plus
-     amber station-dot markers (the round reserve symbols on survey maps)
-     as the repeated typographic gesture on section headings.
-   - Typeface: the system Segoe UI stack stays. The identity is carried by
-     color, contour motif, and iconography; a webfont would add load and
-     cross-link risk for no character gain.
-   - Report pages (Pages/*.html) share this stylesheet and read
-     --primary/--secondary/--accent/--light; those four names are kept.
+   Ink-dark surveyor's-map palette with warm paper text and one amber accent.
+   Green is reserved for the active nav link. Motion marks state changes only.
+   Report pages (Pages/*.html) share this stylesheet and read
+   --primary/--secondary/--accent/--light.
    ========================================================================== */
 
 :root {
@@ -76,7 +56,7 @@ body {
     color: var(--amber);
 }
 
-/* Focus: every interactive element gets a visible amber ring (R-32) */
+/* Focus: every interactive element gets a visible amber ring */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
@@ -117,12 +97,12 @@ button:focus-visible,
     to   { transform: scaleX(-1) translateY(52%); }
 }
 
-/* Particle system retired with the old palette (MOTION 1): no loops. */
+/* Particle system retired with the old palette: no loops. */
 .particle { display: none; }
 
 /* ------------------------------------------------------------------------
    Navigation: solid ink bar, amber hairline under the border. Glass blur
-   removed (glass is an accent, and the accent here is amber, not blur).
+   removed.
    ------------------------------------------------------------------------ */
 nav {
     position: fixed;
@@ -246,11 +226,10 @@ nav .container {
    gradient glow ring.
    ------------------------------------------------------------------------ */
 .hero {
-    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 5%;
+    padding: 9rem 5% 4rem;
     position: relative;
 }
 
@@ -354,7 +333,6 @@ nav .container {
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: fadeIn 0.9s ease-out both;
 }
 
 .profile-image-container {
@@ -368,6 +346,7 @@ nav .container {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
+    filter: brightness(1.08) contrast(1.05);
     border: 1px solid rgba(226, 168, 92, 0.45);
     outline: 1px solid rgba(226, 168, 92, 0.18);
     outline-offset: 8px;
@@ -375,13 +354,8 @@ nav .container {
 }
 
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from { transform: translateY(14px); }
+    to   { transform: translateY(0); }
 }
 
 /* ------------------------------------------------------------------------
@@ -409,7 +383,7 @@ nav .container {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 1.5rem;
     justify-items: center;
     max-width: 1200px;
@@ -445,6 +419,23 @@ nav .container {
     line-height: 1.6;
     font-size: 0.96rem;
 }
+
+/* four skill groups sit two by two */
+.skills-grid-compact {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    max-width: 960px;
+}
+
+.skills-grid-compact .skill-card { max-width: none; }
+.skills-grid-compact h3 + .skill-tags { margin-top: 0; }
+
+.education-line {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 2.5rem;
+}
+
+.education-line strong { color: var(--paper); }
 
 /* Icons: inline SVG, 1.8 stroke, amber. Sized as wayfinding marks on a
    legend strip (the top rule of the card), not big colored tiles. */
@@ -491,7 +482,7 @@ nav .container {
    with a real border, the way a title block sits on a map sheet).
    ------------------------------------------------------------------------ */
 .featured-project {
-    padding: 7rem 5%;
+    padding: 4rem 5% 7rem;
 }
 
 .featured-card {
@@ -502,6 +493,10 @@ nav .container {
     border-radius: var(--radius-4);
     border: 1px solid rgba(226, 168, 92, 0.35);
     position: relative;
+}
+
+.featured-card + .featured-card {
+    margin-top: 2rem;
 }
 
 .featured-card h3 {
@@ -519,7 +514,7 @@ nav .container {
 /* stats as a map-margin strip: hairlines above and below, not four boxes */
 .featured-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
     margin: 2rem 0;
     padding: 1.4rem 0;
@@ -565,7 +560,7 @@ nav .container {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 1.5rem;
     justify-items: center;
     max-width: 1400px;
@@ -659,6 +654,28 @@ a.project-card:hover .project-open { color: var(--amber); }
 a.project-card:hover .project-open svg {
     transform: translate(2px, -2px);
 }
+
+.earlier-work {
+    text-align: center;
+}
+
+.earlier-work summary {
+    list-style: none;
+}
+
+.earlier-work summary::-webkit-details-marker { display: none; }
+.earlier-work summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.earlier-work:not([open]) .when-open,
+.earlier-work[open] .when-closed { display: none; }
+
+.earlier-work .projects-grid {
+    margin-top: 3rem;
+    text-align: left;
+}
+
+/* a shorter band while collapsed */
+.projects { padding-top: 5rem; padding-bottom: 5rem; }
+.projects .section-subtitle { margin-bottom: 2rem; }
 
 /* ------------------------------------------------------------------------
    Contact
@@ -789,54 +806,70 @@ footer {
 }
 
 /* ------------------------------------------------------------------------
-   Responsive (R-03): the nav collapses to the two links that matter on a
+   Responsive: the nav keeps the three links that matter on a
    phone instead of hiding everything.
    ------------------------------------------------------------------------ */
+@media (max-width: 1024px) {
+    .hero-content { grid-template-columns: 1fr 280px; gap: 2.5rem; }
+    .profile-image-container { width: 260px; height: 260px; }
+}
+
+@media (max-width: 900px) {
+    .featured-stats { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 768px) {
+    .hero { padding: 6rem 5% 3rem; }
+
     .hero-content {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
         text-align: center;
     }
 
     .hero-text h1 { font-size: 2.5rem; }
     .hero-text h2 { justify-content: center; }
 
-    .hero-visual { display: none; }
+    .hero-visual { order: -1; }
 
-    .nav-links { gap: 1.1rem; }
-    .nav-links li:nth-child(n+4) { display: none; }
+    nav, nav.scrolled { padding-left: 4%; padding-right: 4%; }
+    .logo { font-size: 1.15rem; }
+    .nav-links { gap: 0.9rem; font-size: 0.92rem; }
+    /* matched by target: the report pages share this file with a different nav */
+    .nav-links li:has(> a[href="#home"]),
+    .nav-links li:has(> a[href="#skills"]),
+    .nav-links li:has(> a[href="#projects"]),
+    .nav-links li:has(> a[href="../index.html#contact"]) { display: none; }
+
+    .featured-card { padding: 1.5rem; }
+    .stat-number { font-size: 1.4rem; }
+    .featured-card h3 { font-size: 1.5rem; }
 
     .section-title { font-size: 1.9rem; }
 
     .cta-buttons { justify-content: center; }
 
     .profile-image-container {
-        width: 260px;
-        height: 260px;
+        width: 112px;
+        height: 112px;
     }
+
+    .experience, .skills, .contact { padding-top: 4rem; padding-bottom: 4rem; }
+    .featured-project { padding: 2.5rem 5% 4rem; }
+    .featured-stats { gap: 1rem; }
+    nav, nav.scrolled { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .nav-links a { display: inline-block; padding: 0.65rem 0; }
+    .nav-links a::after { bottom: 8px; }
 }
 
-/* Reduced motion: the drift and entry cues switch off (R-19, honest
-   support for the MOTION 1 dial) */
+@media (max-width: 360px) {
+    .nav-links { gap: 0.75rem; }
+}
+
+/* Reduced motion: the drift and entry cues switch off */
 @media (prefers-reduced-motion: reduce) {
     .background-animation::after { animation: none; }
-    .hero-text h1, .hero-text h2, .hero-text p, .cta-buttons,
-    .hero-visual { animation: none; }
+    .hero-text h1, .hero-text h2, .hero-text p, .cta-buttons { animation: none; }
     html { scroll-behavior: auto; }
     .project-image img { transition: none; }
-    .will-reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* Scroll reveal: classes are added by JS only, so content stays visible
-   without JavaScript. One entry cue per card, then it never animates
-   again (MOTION 1). */
-.will-reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-.will-reveal.in-view {
-    opacity: 1;
-    transform: none;
 }

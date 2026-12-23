@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logan Selley - Geospatial Data Engineer</title>
-    <meta name="description" content="Geospatial Data Engineer in Seattle. Spatial data pipelines with PostgreSQL and PostGIS, Python, SQL, and production ETL at Apple Maps.">
+    <meta name="description" content="Geospatial Data Engineer in Seattle with 5.5 years of production spatial pipelines in Python, Snowflake, and PostgreSQL/PostGIS. See the King County Metro streaming and WA parcel pipelines.">
     <link rel="canonical" href="https://selleytech.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://selleytech.com/">
     <meta property="og:site_name" content="SelleyTech">
     <meta property="og:title" content="Logan Selley - Geospatial Data Engineer">
-    <meta property="og:description" content="Geospatial Data Engineer in Seattle. Spatial data pipelines with PostgreSQL and PostGIS, Python, SQL, and production ETL at Apple Maps.">
+    <meta property="og:description" content="Geospatial Data Engineer in Seattle with 5.5 years of production spatial pipelines in Python, Snowflake, and PostgreSQL/PostGIS. See the King County Metro streaming and WA parcel pipelines.">
     <meta property="og:image" content="https://selleytech.com/Data/Imgs/og-card.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Logan Selley - Geospatial Data Engineer">
-    <meta name="twitter:description" content="Geospatial Data Engineer in Seattle. Spatial data pipelines with PostgreSQL and PostGIS, Python, SQL, and production ETL at Apple Maps.">
+    <meta name="twitter:description" content="Geospatial Data Engineer in Seattle with 5.5 years of production spatial pipelines in Python, Snowflake, and PostgreSQL/PostGIS. See the King County Metro streaming and WA parcel pipelines.">
     <meta name="twitter:image" content="https://selleytech.com/Data/Imgs/og-card.jpg">
     <meta name="twitter:image:alt" content="Logan Selley, Geospatial Data Engineer">
     <link rel="stylesheet" href="selleytech_css.css">
@@ -37,12 +37,12 @@
 
     <nav>
         <div class="container">
-            <div class="logo">SelleyTech</div>
+            <a class="logo" href="#home">SelleyTech</a>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
+                <li><a href="#featured-projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#featured-project">Featured Project</a></li>
                 <li><a href="#projects">Earlier Work</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -54,16 +54,16 @@
             <div class="hero-text">
                 <h1>Logan Selley</h1>
                 <h2>Geospatial Data Engineer</h2>
-                <p>Building production data pipelines for spatial data at scale. Five years on Apple Maps: owning territory data end to end, from multi-vendor ingestion through curation to production release, with Python, Snowflake, and AWS.</p>
+                <p>5.5 years building production spatial data pipelines for Apple Maps in Python, Snowflake, and PostgreSQL/PostGIS. Focused on warehouse migrations, automated quality gates, and reliable map data.</p>
                 <div class="cta-buttons">
-                    <a href="#featured-project" class="btn btn-primary">Featured Project</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <a href="#featured-projects" class="btn btn-primary">Featured Projects</a>
                     <a href="Data/Resume.pdf" download class="btn btn-secondary">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
                         Download Resume
                     </a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
                 </div>
             </div>
             <div class="hero-visual">
@@ -74,155 +74,35 @@
         </div>
     </section>
 
-    <section id="experience" class="experience">
+    <section id="featured-projects" class="featured-project">
         <div class="container">
-            <h2 class="section-title">Current Work</h2>
-            <p class="section-subtitle">Apple Maps via RMSI &middot; GIS Technician &rarr; Technical Specialist &middot; 2021-Present</p>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="18" r="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 7.2l3.6 3M14.3 13.8l3.5 3"/></svg></div>
-                    <h3>Production Pipeline Ownership</h3>
-                    <p>Co-lead a team of 10 owning an end-to-end territory data pipeline, from vendor handoff through curation to production release on Apple Maps.</p>
-                    <div class="skill-tags">
-                        <span class="tag">ETL</span>
-                        <span class="tag">Team Leadership</span>
-                        <span class="tag">Release Management</span>
-                    </div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Two end-to-end data pipelines, built and documented in public</p>
+            <div class="featured-card">
+                <h3>King County Metro Transit Streaming</h3>
+                <p>Real-time telemetry pipeline over King County Metro&rsquo;s three live GTFS-Realtime feeds. Raw payloads archive before enrichment so the full stack replays deterministically. Redpanda feeds stateful PyFlink jobs (bus bunching and arrival prediction accuracy) into PostGIS, dbt marts, and Airflow, with Kafka topics, MinIO policies, and per-role Postgres grants managed in Terraform.</p>
+                <div class="featured-stats">
+                    <div class="stat"><span class="stat-number">8.61M</span><span class="stat-label">vehicle positions</span></div>
+                    <div class="stat"><span class="stat-number">23.3M</span><span class="stat-label">predictions checked</span></div>
+                    <div class="stat"><span class="stat-number">3,694</span><span class="stat-label">bunching alerts</span></div>
+                    <div class="stat"><span class="stat-number">97.4%</span><span class="stat-label">feed uptime</span></div>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></div>
-                    <h3>Entity Resolution at Scale</h3>
-                    <p>Designed a multi-stage duplicate cluster detection system combining fuzzy matching (Jaro-Winkler, Levenshtein), spatial clustering, and Union-Find connected components.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Fuzzy Matching</span>
-                        <span class="tag">Spatial Clustering</span>
-                        <span class="tag">Union-Find</span>
-                    </div>
+                <div class="skill-tags">
+                    <span class="tag">PyFlink</span>
+                    <span class="tag">Kafka (Redpanda)</span>
+                    <span class="tag">PostgreSQL/PostGIS</span>
+                    <span class="tag">Terraform</span>
+                    <span class="tag">MinIO</span>
+                    <span class="tag">dbt Core</span>
+                    <span class="tag">Airflow</span>
+                    <span class="tag">Docker</span>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div>
-                    <h3>Pipeline Automation</h3>
-                    <p>Built a Python CLI automation suite integrating Snowflake ETL workflows, replacing manual curation steps with repeatable, validated tooling.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">CLI Tooling</span>
-                        <span class="tag">Snowflake</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="12" height="9" rx="1.5"/><path d="M14.5 10h3.6l3.4 3v3.5h-2.1M7.8 16.5a1.8 1.8 0 103.6 0M16.2 16.5a1.8 1.8 0 103.6 0"/></svg></div>
-                    <h3>Infrastructure Migrations</h3>
-                    <p>Carried production workloads through two infrastructure migrations: PostgreSQL to Snowflake, and Hadoop HDFS to AWS S3.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Snowflake</span>
-                        <span class="tag">AWS S3</span>
-                        <span class="tag">HDFS</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 8l5.5-3.8 8 2.8 1.8 7-5.8 5.8-7.8-2.8z"/><circle cx="4.5" cy="8" r="1.3"/><circle cx="10" cy="4.2" r="1.3"/><circle cx="18" cy="7" r="1.3"/><circle cx="19.8" cy="14" r="1.3"/><circle cx="14" cy="19.8" r="1.3"/><circle cx="6.2" cy="17" r="1.3"/></svg></div>
-                    <h3>Geometry Validation &amp; Repair</h3>
-                    <p>Developed geometry repair workflows (snap-to-grid alignment, Voronoi tessellation, WKB topology validation) to keep spatial data production-ready.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Shapely</span>
-                        <span class="tag">WKB</span>
-                        <span class="tag">Topology</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 12.5l2.5 2.5 5-5.5"/></svg></div>
-                    <h3>Data Quality Frameworks</h3>
-                    <p>Built quality assurance frameworks for multi-vendor data ingestion: systematic validation, error detection, and curation standards across releases.</p>
-                    <div class="skill-tags">
-                        <span class="tag">QA Workflows</span>
-                        <span class="tag">Validation</span>
-                        <span class="tag">Multi-vendor Data</span>
-                    </div>
+                <div class="cta-buttons">
+                    <a href="https://logan-selley.github.io/King-County-Metro-Transit-Streaming/" target="_blank" rel="noopener" class="btn btn-primary">Live Findings Site</a>
+                    <a href="https://github.com/Logan-Selley/King-County-Metro-Transit-Streaming" target="_blank" rel="noopener" class="btn btn-secondary">View on GitHub</a>
+                    <a href="https://github.com/Logan-Selley/King-County-Metro-Transit-Streaming/blob/main/docs/findings.md" target="_blank" rel="noopener" class="btn btn-secondary">Findings Write-Up</a>
                 </div>
             </div>
-            <p class="confidential-note">Apple Maps work is confidential: described here in terms of techniques and categories of work rather than internal systems or data.</p>
-        </div>
-    </section>
-
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <p class="section-subtitle">A data engineering toolkit with deep geospatial specialization</p>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 6.5l-5 5.5 5 5.5M15.5 6.5l5 5.5-5 5.5"/></svg></div>
-                    <h3>Python for Data Engineering</h3>
-                    <p>Daily driver for pipeline automation, spatial data processing, and API integration in production.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Pandas</span>
-                        <span class="tag">NumPy</span>
-                        <span class="tag">GeoPandas</span>
-                        <span class="tag">Shapely</span>
-                        <span class="tag">Fiona</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></div>
-                    <h3>SQL &amp; Warehousing</h3>
-                    <p>Complex analytical SQL, ETL workflow development, and spatial querying across cloud and relational warehouses.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Snowflake</span>
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">PostGIS</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.7L12 12.9 3.5 8.2z"/><path d="M3.5 13l8.5 4.7 8.5-4.7"/></svg></div>
-                    <h3>Pipeline Tooling &amp; Infrastructure</h3>
-                    <p>Cloud object storage and distributed file systems in production, plus dbt modeling and containerized Airflow orchestration from the featured project below.</p>
-                    <div class="skill-tags">
-                        <span class="tag">AWS S3</span>
-                        <span class="tag">Hadoop HDFS</span>
-                        <span class="tag">dbt Core</span>
-                        <span class="tag">Airflow</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">Git</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6.3 7.3V19l-3.4 2.2v-8.9z"/></svg></div>
-                    <h3>Data Quality &amp; Entity Resolution</h3>
-                    <p>Deduplication, fuzzy matching, and validation frameworks that keep large multi-source datasets production-ready.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Fuzzy Matching</span>
-                        <span class="tag">Topology Validation</span>
-                        <span class="tag">Deduplication</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
-                    <h3>Geospatial Foundation</h3>
-                    <p>The differentiator: deep GIS fundamentals underpinning the engineering work, from desktop analysis to web mapping.</p>
-                    <div class="skill-tags">
-                        <span class="tag">QGIS</span>
-                        <span class="tag">ArcGIS Pro</span>
-                        <span class="tag">Leaflet</span>
-                        <span class="tag">Mapbox</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-4.2M21.5 9.5v5.5"/></svg></div>
-                    <h3>Education</h3>
-                    <p>B.A. Geography: Data Science from the University of Washington, with minors in Informatics and Music.</p>
-                    <div class="skill-tags">
-                        <span class="tag">Geography</span>
-                        <span class="tag">Data Science</span>
-                        <span class="tag">Informatics</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="featured-project" class="featured-project">
-        <div class="container">
-            <h2 class="section-title">Featured Project</h2>
-            <p class="section-subtitle">An end-to-end, config-driven data pipeline, built and documented in public</p>
             <div class="featured-card">
                 <h3>WA Parcel Reconciliation</h3>
                 <p>Ingests parcel data from four Washington counties that each publish independently (different field names, projections, and geometry quality), conforms them to a common schema through dbt medallion models, and reconciles the result against the state's own statewide parcel layer, treating it as an answer key. Every remaining difference is classified and explained in both directions, including eight documented defects found in the answer key itself.</p>
@@ -244,11 +124,150 @@
                     <span class="tag">Tableau</span>
                 </div>
                 <div class="cta-buttons">
-                    <a href="https://github.com/Logan-Selley/Wa_Parcel_Pipeline" target="_blank" class="btn btn-primary">View on GitHub</a>
-                    <a href="https://logan-selley.github.io/Wa_Parcel_Pipeline/" target="_blank" class="btn btn-secondary">Findings Map</a>
-                    <a href="https://public.tableau.com/app/profile/logan.selley7453/viz/WaParcelPipeline/Dashboard1" target="_blank" class="btn btn-secondary">Dashboards</a>
+                    <a href="https://github.com/Logan-Selley/Wa_Parcel_Pipeline" target="_blank" rel="noopener" class="btn btn-primary">View on GitHub</a>
+                    <a href="https://logan-selley.github.io/Wa_Parcel_Pipeline/" target="_blank" rel="noopener" class="btn btn-secondary">Findings Map</a>
+                    <a href="https://public.tableau.com/app/profile/logan.selley7453/viz/WaParcelPipeline/Dashboard1" target="_blank" rel="noopener" class="btn btn-secondary">Dashboards</a>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Current Work</h2>
+            <p class="section-subtitle">Apple Maps (via RMSI) &middot; GIS Technician to Technical Specialist (SQL) &middot; 2021-Present</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="18" r="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 7.2l3.6 3M14.3 13.8l3.5 3"/></svg></div>
+                    <h3>Production Pipeline Ownership</h3>
+                    <p>Own the Territories Build pipeline end to end, ingest through release, and co-lead a team of 10 with one other lead, handling edge-case country geometry and data rework outside the standard path.</p>
+                    <div class="skill-tags">
+                        <span class="tag">ETL</span>
+                        <span class="tag">Team Leadership</span>
+                        <span class="tag">Release Management</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="12" height="9" rx="1.5"/><path d="M14.5 10h3.6l3.4 3v3.5h-2.1M7.8 16.5a1.8 1.8 0 103.6 0M16.2 16.5a1.8 1.8 0 103.6 0"/></svg></div>
+                    <h3>Warehouse &amp; Storage Migrations</h3>
+                    <p>Led PostgreSQL-to-Snowflake and HDFS-to-S3 migrations across five in-flight countries (710K territory features): mapped schemas, flattened JSON tables, and rewrote spatial SQL and ETL pipelines for Snowflake limits.</p>
+                    <div class="skill-tags">
+                        <span class="tag">Snowflake</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">AWS S3</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div>
+                    <h3>Seven-Tool Python CLI Fleet</h3>
+                    <p>Architected and own seven internal Python CLIs on one pinned shared library covering Snowflake ETL (30+ pre-ingest checks), polygon boundary alignment, post-patch QA verification, and the team&rsquo;s only validated write-to-production path.</p>
+                    <div class="skill-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">CLI Tooling</span>
+                        <span class="tag">Validation</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></div>
+                    <h3>Hybrid Duplicate Detection</h3>
+                    <p>Built hybrid duplicate cluster detection pairing bulk Snowflake scans (Jaro-Winkler, Levenshtein, spatial clustering, Union-Find) with live feature-API geometry checks, resolving 302K duplicates (14% of records) in a national release.</p>
+                    <div class="skill-tags">
+                        <span class="tag">Fuzzy Matching</span>
+                        <span class="tag">Spatial Clustering</span>
+                        <span class="tag">Union-Find</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.5s6.5-6 6.5-11.5a6.5 6.5 0 00-13 0c0 5.5 6.5 11.5 6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg></div>
+                    <h3>Address-Snapping Diagnostics</h3>
+                    <p>Automated bulk Snowflake spatial diagnostics across 24M address points in a national release, classifying 125K snapping failures as geometry gaps, naming mismatches, or missing reference data.</p>
+                    <div class="skill-tags">
+                        <span class="tag">Spatial SQL</span>
+                        <span class="tag">Diagnostics</span>
+                        <span class="tag">Failure Classification</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 6.5l-5 5.5 5 5.5M15.5 6.5l5 5.5-5 5.5"/></svg></div>
+                    <h3>AI-Steered Engineering &amp; Rollout</h3>
+                    <p>Direct AI coding agents across the shared library and five of seven fleet tools (extending hand-rolled baselines) using a shared domain corpus, lockstep pin-sweeps, and parity/compliance checks; authored per-tool SOPs and trained analysts before cutover with zero missed handoffs.</p>
+                    <div class="skill-tags">
+                        <span class="tag">AI-Assisted Development</span>
+                        <span class="tag">Parity Checks</span>
+                        <span class="tag">SOPs &amp; Training</span>
+                    </div>
+                </div>
+            </div>
+            <p class="confidential-note">Apple Maps work is confidential: described here in terms of techniques and categories of work rather than internal systems or data.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">A data engineering toolkit with deep geospatial specialization</p>
+            <div class="skills-grid skills-grid-compact">
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 6.5l-5 5.5 5 5.5M15.5 6.5l5 5.5-5 5.5"/></svg></div>
+                    <h3>Programming</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">NumPy</span>
+                        <span class="tag">GeoPandas</span>
+                        <span class="tag">Shapely</span>
+                        <span class="tag">Fiona</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Spatial SQL</span>
+                        <span class="tag">Snowflake</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.7L12 12.9 3.5 8.2z"/><path d="M3.5 13l8.5 4.7 8.5-4.7"/></svg></div>
+                    <h3>Platforms &amp; Tools</h3>
+                    <div class="skill-tags">
+                        <span class="tag">PostGIS</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">GitHub Actions</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">dbt Core</span>
+                        <span class="tag">Airflow</span>
+                        <span class="tag">DuckDB</span>
+                        <span class="tag">AWS S3</span>
+                        <span class="tag">Kafka (Redpanda)</span>
+                        <span class="tag">PyFlink</span>
+                        <span class="tag">Terraform</span>
+                        <span class="tag">MinIO</span>
+                        <span class="tag">Claude Code</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/></svg></div>
+                    <h3>Spatial Analysis</h3>
+                    <div class="skill-tags">
+                        <span class="tag">QGIS</span>
+                        <span class="tag">ArcGIS</span>
+                        <span class="tag">PyQGIS</span>
+                        <span class="tag">Spatial Joins</span>
+                        <span class="tag">Buffers</span>
+                        <span class="tag">Topology Validation</span>
+                        <span class="tag">Geometry Repair</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6.3 7.3V19l-3.4 2.2v-8.9z"/></svg></div>
+                    <h3>Data Quality</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Validation Suites (30+ checks)</span>
+                        <span class="tag">Parity Guards</span>
+                        <span class="tag">Failure Classification</span>
+                        <span class="tag">Fuzzy Matching</span>
+                        <span class="tag">Deduplication</span>
+                    </div>
+                </div>
+            </div>
+            <p class="education-line"><strong>Education:</strong> B.A. Geography: Data Science, minors in Informatics and Music, University of Washington, 2021</p>
         </div>
     </section>
 
@@ -256,6 +275,8 @@
         <div class="container">
             <h2 class="section-title">Earlier GIS &amp; Analysis Work</h2>
             <p class="section-subtitle">Academic projects from the University of Washington: the spatial analysis and visualization fundamentals behind the engineering work above</p>
+            <details class="earlier-work">
+                <summary class="btn btn-secondary"><span class="when-closed">Show all 9 UW projects</span><span class="when-open">Hide UW projects</span></summary>
             <div class="projects-grid">
                 <a class="project-card" href="https://storymaps.arcgis.com/stories/04366d4a5e934991b4d066870799dda9" target="_blank" rel="noopener">
                     <div class="project-image">
@@ -393,6 +414,7 @@
                     </div>
                 </a>
             </div>
+            </details>
         </div>
     </section>
 
